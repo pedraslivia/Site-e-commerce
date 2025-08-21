@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Luna E-commerce - Cadastro</title>
+
+<style>
+  
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: #cff7f4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1b1b1b;
+  }
+
+  header {
+    background-color: #8e758f; 
+    border-bottom: 4px solid #8ac7c1; 
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+  }
+
+  
+  .back-arrows {
+    display: flex;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .back-arrow {
+    border: 1.5px solid white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-arrow svg {
+    stroke: white;
+    stroke-width: 2;
+    width: 12px;
+    height: 12px;
+  }
+
+  
+  .logo-container {
+ width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+  }
+ 
+
+  main {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px 80px;
+  }
+
+  .form-wrapper {
+    background-color: #cff7f4;
+    width: 360px;
+    padding: 30px 30px 40px;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+  }
+
+  
+  .form-instructions {
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+
+  .input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #8bc5c1;
+    background-color: transparent;
+    padding: 0 12px;
+    height: 40px;
+  }
+
+  .input-group svg {
+    stroke: #151515;
+    stroke-width: 1.8;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  input[type="text"], input[type="email"], input[type="tel"], input[type="password"] {
+    border: none;
+    outline: none;
+    height: 100%;
+    font-size: 0.9rem;
+    margin-left: 10px;
+    background: transparent;
+    color: #1b1b1b;
+    flex-grow: 1;
+  }
+
+  ::placeholder {
+    color: #5c5c5c;
+    font-weight: 400;
+  }
+
+  
+  @media screen and (max-width: 550px) {
+    /* Smaller form width and adjusted paddings */
+    main {
+      padding: 30px 16px 60px;
+    }
+
+    .form-wrapper {
+      width: 100%;
+      padding: 20px 20px 30px;
+    }
+  }
+
+  @media screen and (min-width: 551px) and (max-width: 1100px) {
+    
+    .form-wrapper {
+      width: 320px;
+    }
+  }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="back-arrows" role="button" aria-label="Voltar">
+    <div class="back-arrow" title="Voltar">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M15 18L9 12L15 6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="back-arrow" title="Voltar">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M15 18L9 12L15 6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <img class="
+logo-container" src="Captura de tela 2025-08-15 113004.png" alt="">
+  </div>
+</header>
+<main>
+  <section class="form-wrapper" aria-labelledby="form-title">
+    <p class="form-instructions" id="form-title">Preencha seus dados para criar uma conta</p>
+    <form>
+      <label class="input-group" for="email">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="#151515">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12H8m8 0v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4m8 0V8a4 4 0 00-8 0v4" />
+        </svg>
+        <input type="email" id="email" name="email" placeholder="Adicione seu email" autocomplete="email" required />
+      </label>
+
+      <label class="input-group" for="name">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="#151515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="3" width="12" height="18" rx="2" ry="2"/>
+          <path d="M12 7h.01"/>
+        </svg>
+        <input type="text" id="name" name="name" placeholder="Escolha um nome" autocomplete="name" required />
+      </label>
+
+      <label class="input-group" for="phone">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="#151515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.87 19.87 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.87 19.87 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.14 12.14 0 00.7 2.81 2 2 0 01-.45 2.11L9 9a16 16 0 006 6l.36-.36a2 2 0 012.11-.45 12.14 12.14 0 002.81.7 2 2 0 011.72 2z" />
+        </svg>
+        <input type="tel" id="phone" name="phone" placeholder="Valide seu telefone" autocomplete="tel" required />
+      </label>
+
+      <label class="input-group" for="password">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="#151515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="10" rx="2" ry="2"/>
+          <path d="M12 15v-4a2 2 0 114 0v4"/>
+        </svg>
+        <input type="password" id="password" name="password" placeholder="Crie uma senha" autocomplete="new-password" required />
+      </label>
+    </form>
+  </section>
+</main>
+</body>
+</html>
+
+

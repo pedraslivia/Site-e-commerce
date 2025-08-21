@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNA E-commerce - Localização</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #C5F7F0 100%);
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .nav-arrows {
+            position: absolute;
+            left: 20px;
+            display: flex;
+            gap: 5px;
+            color: #666;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .nav-arrows:hover {
+            color: #8B5A8C;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        
+        
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            letter-spacing: 2px;
+        }
+
+        .logo-subtitle {
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 40px;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .location-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-section-title {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .cep-input-container {
+            margin-bottom: 20px;
+        }
+
+        .cep-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 14px;
+            background-color: #f8f9fa;
+            color: #666;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .cep-input:focus {
+            border-color: #8B5A8C;
+            background-color: white;
+        }
+
+        .cep-input::placeholder {
+            color: #adb5bd;
+        }
+
+        .divider-text {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider-text::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+
+        .divider-text span {
+            background-color: white;
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: white;
+            color: #333;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #8B5A8C;
+            box-shadow: 0 0 0 3px rgba(139, 90, 140, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #adb5bd;
+        }
+
+        .confirm-button {
+            width: 100%;
+            padding: 18px;
+            background-color: #8B5A8C;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .confirm-button:hover {
+            background-color: #7a4f7b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 90, 140, 0.3);
+        }
+
+        .confirm-button:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .main-content {
+                max-width: 450px;
+                margin: 50px auto;
+            }
+
+            .location-form {
+                padding: 35px;
+            }
+
+            .logo-text {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .header-content {
+                padding: 0 15px;
+            }
+
+            .nav-arrows {
+                left: 15px;
+                font-size: 16px;
+            }
+
+            .logo-text {
+                font-size: 22px;
+                letter-spacing: 1px;
+            }
+
+            .logo-subtitle {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+
+            .main-content {
+                margin: 30px auto;
+                padding: 0 15px;
+            }
+
+            .location-form {
+                padding: 25px 20px;
+            }
+
+            .page-title {
+                font-size: 16px;
+                margin-bottom: 30px;
+            }
+
+            .form-section-title {
+                font-size: 15px;
+                margin-bottom: 20px;
+            }
+
+            .cep-input,
+            .form-input {
+                padding: 12px 15px;
+                font-size: 13px;
+            }
+
+            .confirm-button {
+                padding: 15px;
+                font-size: 14px;
+            }
+
+            .form-fields {
+                gap: 12px;
+                margin-bottom: 30px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .location-form {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .main-content {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Loading state */
+        .confirm-button.loading {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+            position: relative;
+        }
+
+        .confirm-button.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="nav-arrows" onclick="goBack()">
+                <span><</span>
+                <span><</span>
+            </div>
+            
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <img  src="Captura de tela 2025-08-15 113004.png" alt="">
+                        
+                    
+                
+       
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1 class="page-title">Procurar vendedores de lojas próximas de você</h1>
+        
+        <form class="location-form" id="locationForm">
+            <h2 class="form-section-title">Informe sua localização</h2>
+            
+            <div class="cep-input-container">
+                <input 
+                    type="text" 
+                    class="cep-input" 
+                    placeholder="Informe seu cep"
+                    id="cepInput"
+                    maxlength="9"
+                >
+            </div>
+            
+            <div class="divider-text">
+                <span>ou selecione por aqui</span>
+            </div>
+            
+            <div class="form-fields">
+                <input 
+                    type="text" 
+                    class="form-input" 
+                    placeholder="Estado"
+                    id="stateInput"
+                >
+                
+                <input 
+                    type="text" 
+                    class="form-input" 
+                    placeholder="Cidade"
+                    id="cityInput"
+                >
+                
+                <input 
+                    type="text" 
+                    class="form-input" 
+                    placeholder="Bairro"
+                    id="neighborhoodInput"
+                >
+            </div>
+            
+            <button type="submit" class="confirm-button" id="confirmButton">
+                CONFIRMAR
+            </button>
+        </form>
+    </main>
+
+    <script>
+        // Navigation
+        function goBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                // Simulate navigation to previous page
+                console.log('Navegando para página anterior');
+            }
+        }
+
+        // CEP formatting
+        document.getElementById('cepInput').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 5) {
+                value = value.substring(0, 5) + '-' + value.substring(5, 8);
+            }
+            e.target.value = value;
+        });
+
+        // Form validation and submission
+        document.getElementById('locationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const cep = document.getElementById('cepInput').value;
+            const state = document.getElementById('stateInput').value;
+            const city = document.getElementById('cityInput').value;
+            const neighborhood = document.getElementById('neighborhoodInput').value;
+            const confirmButton = document.getElementById('confirmButton');
+            
+            // Check if either CEP or manual location is filled
+            const hasCep = cep.length >= 8;
+            const hasManualLocation = state && city;
+            
+            if (!hasCep && !hasManualLocation) {
+                alert('Por favor, informe seu CEP ou preencha Estado e Cidade.');
+                return;
+            }
+            
+            // Loading state
+            confirmButton.classList.add('loading');
+            confirmButton.textContent = 'CONFIRMANDO...';
+            confirmButton.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                confirmButton.classList.remove('loading');
+                confirmButton.textContent = 'CONFIRMAR';
+                confirmButton.disabled = false;
+                
+                // Success message
+                alert('Localização confirmada! Buscando vendedores próximos...');
+                
+                // Here you would normally redirect or show results
+                console.log('Location data:', {
+                    cep: cep || null,
+                    state: state || null,
+                    city: city || null,
+                    neighborhood: neighborhood || null
+                });
+            }, 2000);
+        });
+
+        // Auto-complete CEP (simulation)
+        document.getElementById('cepInput').addEventListener('blur', function(e) {
+            const cep = e.target.value.replace(/\D/g, '');
+            
+            if (cep.length === 8) {
+                // Simulate CEP lookup
+                setTimeout(() => {
+                    // This would normally be an API call to ViaCEP or similar
+                    const mockData = {
+                        state: 'São Paulo',
+                        city: 'São Paulo',
+                        neighborhood: 'Vila Madalena'
+                    };
+                    
+                    document.getElementById('stateInput').value = mockData.state;
+                    document.getElementById('cityInput').value = mockData.city;
+                    document.getElementById('neighborhoodInput').value = mockData.neighborhood;
+                }, 500);
+            }
+        });
+
+        // Clear manual fields when CEP is entered
+        document.getElementById('cepInput').addEventListener('input', function(e) {
+            if (e.target.value.length > 0) {
+                // Don't clear immediately, wait for user to finish typing
+                clearTimeout(this.clearTimer);
+                this.clearTimer = setTimeout(() => {
+                    if (e.target.value.replace(/\D/g, '').length < 8) {
+                        document.getElementById('stateInput').value = '';
+                        document.getElementById('cityInput').value = '';
+                        document.getElementById('neighborhoodInput').value = '';
+                    }
+                }, 1000);
+            }
+        });
+
+        // Clear CEP when manual fields are used
+        const manualInputs = ['stateInput', 'cityInput'];
+        manualInputs.forEach(inputId => {
+            document.getElementById(inputId).addEventListener('input', function() {
+                if (this.value.length > 0) {
+                    document.getElementById('cepInput').value = '';
+                }
+            });
+        });
+
+        // Add focus effects
+        const inputs = document.querySelectorAll('.cep-input, .form-input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+    </script>
+</body>
+</html>
+

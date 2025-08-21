@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNA E-commerce</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        
+        .header {
+            background-color:#C5F7F0;
+            padding: 10px 0;
+        }
+
+        .header-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        
+        .
+
+        .nav-menu {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            
+        }
+
+        .nav-menu a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-menu a:hover {
+            color: #8B5A8C;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            background-color: white;
+        }
+
+        .cart-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .cart-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #FFC107;
+            color: black;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Secondary Menu */
+        .secondary-menu {
+            background-color: #d0e9e9;
+            padding: 10px 0;
+        }
+
+        .secondary-nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .secondary-nav a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .secondary-nav a:hover {
+            color: #8B5A8C;
+        }
+
+        /* Main Banner */
+        .main-banner {
+            background: linear-gradient(135deg, #8B5A8C 0%, #C67ACE 50%, #E8A4E8 100%);
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .banner-text {
+            color: white;
+        }
+
+        .banner-text h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .discount-text {
+            font-size: 36px;
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .sponsor-text {
+            background-color: white;
+            color: #333;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        .people-image {
+            width: 300px;
+            height: 200px;
+        }
+
+        .banner-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .product-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .showcase-item {
+            width: 120px;
+            height: 80px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            position: absolute;
+            left: 50%;
+        }
+
+       
+
+        
+
+       
+
+        /* Products Grid */
+        .products-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-price {
+            margin-bottom: 15px;
+        }
+
+        .original-price {
+            font-size: 12px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .current-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .installment-price {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .product-rating {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 15px;
+        }
+
+        .star {
+            color: #FFD700;
+            font-size: 14px;
+        }
+
+        .star.empty {
+            color: #ddd;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 150px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .banner-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .banner-text h1 {
+                font-size: 36px;
+            }
+            
+            .discount-text {
+                font-size: 28px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-container {
+                order: 3;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .secondary-nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .banner-text h1 {
+                font-size: 28px;
+            }
+            
+            .discount-text {
+                font-size: 24px;
+            }
+            
+            .sponsor-text {
+                font-size: 18px;
+                padding: 10px 20px;
+            }
+            
+            .people-image {
+                width: 200px;
+                height: 150px;
+            }
+            
+            .banner-right {
+                display: none;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .diamond-decoration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <img class="logo" src="Captura de tela 2025-08-15 113004.png" alt="">
+            
+            <nav class="nav-menu">
+                <a href="nossaslojas.html">Nossas lojas</a>
+                <a href="#">Tenha sua loja</a>
+                <a href="cadastro.html">Crie sua conta</a>
+                <a href="#">Acessibilidade</a>
+                <a href="#">Acesso & Segurança</a>
+            </nav>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Busque no LUNA">
+            </div>
+            
+            <div class="cart-section">
+                <div class="cart-icon">
+                    🛒
+                    <span class="cart-badge">0</span>
+                </div>
+                <span>Meus pedidos</span>
+            </div>
+        </div>
+        
+        <div class="secondary-menu">
+            <nav class="secondary-nav">
+                <a href="#">Categorias</a>
+                <a href="#">Ofertas</a>
+                <a href="#">Cupons</a>
+            </nav>
+        </div>
+    </header>
+
+   
+    <section class="main-banner">
+        
+        
+        <div class="banner-content">
+            <div class="banner-left">
+                <div class="banner-text">
+                    
+                    
+                    
+                
+                <div class="people-image">
+                    
+                </div>
+            </div>
+            
+            <div class="banner-right">
+                <div class="product-showcase">
+                    <div class="showcase-item">
+                       <img class="chamado" src="Captura de tela 2025-08-15 111224.png" alt="">
+                    <div class="showcase-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/896cb3c6-e6fb-4192-b757-e8d59e3ac85f.png" alt="Fones de ouvido premium pretos com design moderno e acabamento elegante" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-price">
+                    <div class="original-price">De R$ 268,90 sem juros</div>
+                    <div class="current-price">R$ 249,80</div>
+                    <div class="installment-price">no Pix</div>
+                </div>
+                
+                <div class="product-rating">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+                
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f91a9395-9e81-474c-b86c-d5f2e7058b9d.png" alt="Smartphone Samsung Galaxy S24 na cor cinza com câmeras triplas e tela de alta resolução" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                
+                <div class="product-name">
+                    Smartphone Samsung Galaxy S24 Ultra AI 256GB Cinza 5G 12GB RAM Câm. Tripla 200MP + Selfie 12MP Bateria 5000mAh Dual Chip
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-price">
+                    <div class="original-price">De R$ 96,87 sem juros</div>
+                    <div class="current-price">R$ 95,90</div>
+                    <div class="installment-price">no Pix</div>
+                </div>
+                
+                <div class="product-rating">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+                
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/52a0b661-8ad2-4cb7-a54c-22229eeafc2f.png" alt="Escova de dente elétrica Oral-B azul e branca com cabeçote Pro Sonic Power e embalagem moderna" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                
+                <div class="product-name">
+                    Escova de Dente Elétrica Oral B Pro Sonic Power
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-price">
+                    <div class="original-price">De R$ 48,40 sem juros</div>
+                    <div class="current-price">R$ 129,80</div>
+                    <div class="installment-price">no Pix</div>
+                </div>
+                
+                <div class="product-rating">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+                
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4e68aa0d-2f55-411c-a398-717bfacc3b1a.png" alt="Cafeteira expressa TRES Luna preta com design moderno e elegante para café espresso" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                
+                <div class="product-name">
+                    Cafeteira Expresso TRES Luna Preta
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-price">
+                    <div class="original-price">De R$ 30,29 sem juros</div>
+                    <div class="current-price">R$ 212,02</div>
+                    <div class="installment-price">no Pix</div>
+                </div>
+                
+                <div class="product-rating">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+                
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2acc4435-5e04-4827-8d6a-f80d1a576ec8.png" alt="Perfume Lattafa Asad Eau de Parfum em frasco elegante preto e dourado de 100ml" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                
+                <div class="product-name">
+                    Perfume Lattafa Asad Eau de Parfum 100ml - Unissex
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Simple interactivity
+        document.querySelector('.search-input').addEventListener('focus', function() {
+            this.style.borderColor = '#8B5A8C';
+        });
+
+        document.querySelector('.search-input').addEventListener('blur', function() {
+            this.style.borderColor = '#ddd';
+        });
+
+        // Cart functionality
+        let cartCount = 0;
+        const cartBadge = document.querySelector('.cart-badge');
+
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function() {
+                cartCount++;
+                cartBadge.textContent = cartCount;
+                cartBadge.style.backgroundColor = cartCount > 0 ? '#FFC107' : '#ddd';
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navMenu = document.querySelector('.nav-menu');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Responsive navigation
+        window.addEventListener('resize', function() {
+            const navMenu = document.querySelector('.nav-menu');
+            if (window.innerWidth > 1100) {
+                navMenu.style.display = 'flex';
+            } else {
+                navMenu.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+
